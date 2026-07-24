@@ -5,15 +5,15 @@ import weddingImg from "../../assets/wedding.png";
 import galaImg from "../../assets/gala.png";
 import birthdayImg from "../../assets/birthday.png";
 import decorImg from "../../assets/services.png";
-import entranceImg from "../../assets/entrance.png";
+import entranceImg from "../../assets/hero4.png";
 import loungeImg from "../../assets/lounge.png";
 
 // ─── Color tokens ─────────────────────────────────
-const bgNavy = "linear-gradient(180deg, #000000 0%, #08101e 100%)";
-const bgNavyR = "linear-gradient(180deg, #08101e 0%, #000000 100%)";
-const bgDeep = "linear-gradient(135deg, #000000 0%, #0f1a30 50%, #000000 100%)";
-const bgCard = "linear-gradient(145deg, #0d1220 0%, #070a12 100%)";
-const bgCta = "linear-gradient(135deg, #0a1a3a 0%, #000 60%, #1a0d00 100%)";
+const bgNavy = "linear-gradient(180deg, #000000 0%, #0c0b06 100%)";
+const bgNavyR = "linear-gradient(180deg, #0c0b06 0%, #000000 100%)";
+const bgDeep = "linear-gradient(135deg, #000000 0%, #161208 50%, #000000 100%)";
+const bgCard = "linear-gradient(145deg, #121212 0%, #080808 100%)";
+const bgCta = "linear-gradient(135deg, #0d0a02 0%, #000 60%, #1a1202 100%)";
 const goldGrad = "linear-gradient(135deg, #ffd700 0%, #e8a000 50%, #b8860b 100%)";
 const gold = "#ffd700";
 
@@ -73,13 +73,20 @@ const OurServices = () => {
       <section style={{ position: "relative", width: "100%", height: "70vh", minHeight: "400px", overflow: "hidden" }}>
         <img src={decorImg} alt="Our Services Banner" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }} />
         <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0.8) 100%)" }} />
-        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(8,16,30,0.4) 0%, transparent 60%)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(90deg, rgba(15,15,15,0.4) 0%, transparent 60%)" }} />
       </section>
 
       {/* ── PAGE TITLE — Navy ── */}
       <section style={{ background: bgNavy, padding: "72px 0 64px", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 100%, rgba(255,215,0,0.05) 0%, transparent 65%)", pointerEvents: "none" }} />
-        <div style={{ position: "absolute", top: "-50px", left: "-50px", width: "300px", height: "300px", background: "radial-gradient(circle, rgba(30,58,138,0.1) 0%, transparent 70%)", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 100%, rgba(255,215,0,0.06) 0%, transparent 65%)", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", top: "-50px", left: "-50px", width: "300px", height: "300px", background: "radial-gradient(circle, rgba(255,215,0,0.06) 0%, transparent 70%)", pointerEvents: "none" }} />
+        
+        {/* Animated gold ring background */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-yellow-400/5 rounded-full animate-spin-slow pointer-events-none" />
+        
+        {/* Floating gold orbs */}
+        <div className="absolute -top-16 -left-16 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow pointer-events-none" />
+        <div className="absolute -bottom-16 -right-16 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow-delay pointer-events-none" />
         <div className="max-w-4xl mx-auto px-6 text-center" style={{ position: "relative", zIndex: 1 }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(255,215,0,0.06)", border: "1px solid rgba(255,215,0,0.25)", color: gold, fontSize: "11px", fontWeight: 700, letterSpacing: "0.3em", textTransform: "uppercase", padding: "7px 20px", borderRadius: "50px", marginBottom: "20px" }}>✦ What We Offer ✦</div>
           <h1 style={{ fontSize: "clamp(2.5rem,7vw,5rem)", fontWeight: 900, marginBottom: "16px" }}>
@@ -98,7 +105,16 @@ const OurServices = () => {
 
       {/* ── SERVICES GRID — Deep gradient ── */}
       <section style={{ background: bgDeep, padding: "96px 0", position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 50%, rgba(30,58,138,0.07) 0%, transparent 70%)", pointerEvents: "none" }} />
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 50%, rgba(255,215,0,0.03) 0%, transparent 70%)", pointerEvents: "none" }} />
+        
+        {/* Floating gold orb */}
+        <div className="absolute top-1/4 right-10 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow pointer-events-none" />
+        
+        {/* Gold sparkles */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-1 h-1 bg-yellow-400/30 rounded-full animate-sparkle" />
+          <div className="absolute bottom-1/3 right-1/4 w-1.5 h-1.5 bg-yellow-400/20 rounded-full animate-sparkle" style={{ animationDelay: '1s' }} />
+        </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ position: "relative", zIndex: 1 }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "24px" }}>
             {services.map(({ icon, title, image, desc, features, tag, accent, accentGrad, glow }) => (
@@ -148,6 +164,9 @@ const OurServices = () => {
       {/* ── PROCESS — Navy reverse ── */}
       <section style={{ background: bgNavyR, padding: "96px 0", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, backgroundImage: "repeating-linear-gradient(45deg, rgba(255,215,0,0.012) 0px, rgba(255,215,0,0.012) 1px, transparent 1px, transparent 60px)", pointerEvents: "none" }} />
+        
+        {/* Floating gold orb */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" style={{ position: "relative", zIndex: 1 }}>
           <div style={{ textAlign: "center", marginBottom: "64px" }}>
             <p style={{ color: gold, fontSize: "11px", fontWeight: 700, letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "12px" }}>✦ How We Work ✦</p>
@@ -170,8 +189,8 @@ const OurServices = () => {
       </section>
 
       {/* ── CTA — gradient ── */}
-      <section style={{ background: bgCta, padding: "80px 0", borderTop: "1px solid rgba(255,215,0,0.12)" }}>
-        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at center, rgba(30,58,138,0.1) 0%, transparent 70%)", pointerEvents: "none" }} />
+      <section style={{ background: bgCta, padding: "80px 0", borderTop: "1px solid rgba(255,215,0,0.12)", position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at center, rgba(255,215,0,0.05) 0%, transparent 70%)", pointerEvents: "none" }} />
         <div className="max-w-3xl mx-auto px-6 text-center">
           <h2 style={{ fontSize: "clamp(1.8rem,4vw,2.8rem)", fontWeight: 900, marginBottom: "16px" }}>
             Ready to Begin <span style={{ color: gold }}>Planning?</span>

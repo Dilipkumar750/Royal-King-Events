@@ -41,7 +41,7 @@ const Header = () => {
           position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
           transition: "all 0.5s ease",
           background: scrolled
-            ? "linear-gradient(180deg, rgba(0,0,0,0.98) 0%, rgba(8,16,30,0.98) 100%)"
+            ? "linear-gradient(180deg, rgba(0,0,0,0.98) 0%, rgba(10,10,10,0.98) 100%)"
             : "linear-gradient(180deg, rgba(0,0,0,0.85) 0%, transparent 100%)",
           backdropFilter: scrolled ? "blur(16px)" : "none",
           borderBottom: scrolled ? "1px solid rgba(255,215,0,0.15)" : "none",
@@ -143,7 +143,7 @@ const Header = () => {
           className="lg:hidden"
         >
           <nav style={{
-            background: "linear-gradient(180deg, rgba(0,0,0,0.98) 0%, rgba(8,16,30,0.98) 100%)",
+            background: "linear-gradient(180deg, rgba(0,0,0,0.98) 0%, rgba(10,10,10,0.98) 100%)",
             backdropFilter: "blur(16px)",
             borderTop: "1px solid rgba(255,215,0,0.15)",
             padding: "16px",

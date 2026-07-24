@@ -82,8 +82,15 @@ const Faq = () => {
       <section style={{ 
         backgroundColor: "#0a0a0a", 
         padding: "48px 0 40px",
-        position: "relative"
+        position: "relative",
+        overflow: "hidden"
       }}>
+        {/* Animated gold ring background */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-yellow-400/5 rounded-full animate-spin-slow pointer-events-none" />
+        
+        {/* Floating gold orbs */}
+        <div className="absolute -top-16 -left-16 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow pointer-events-none" />
+        <div className="absolute -bottom-16 -right-16 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow-delay pointer-events-none" />
         <div className="max-w-4xl mx-auto px-6 text-center">
           <p style={{ 
             color: "#ffd700", 
@@ -127,9 +134,11 @@ const Faq = () => {
       </section>
 
       {/* ── FAQ Content with Left-Right Layout ── */}
-      <section style={{ backgroundColor: "#0a0a0a", padding: "60px 0" }}>
+      <section style={{ backgroundColor: "#0a0a0a", padding: "60px 0", position: "relative", overflow: "hidden" }}>
+        {/* Floating gold orb */}
+        <div className="absolute top-1/4 right-10 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", alignItems: "start" }}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
             {/* Left Side - FAQ Accordion */}
             <div>
               {/* Category filters */}
@@ -332,7 +341,7 @@ const Faq = () => {
             >
               Contact Our Team →
             </Link>
-            <a href="tel:+919876543210" style={{ 
+            <a href="tel:+918870205621" style={{ 
               padding: "12px 28px", 
               border: "1px solid rgba(255, 215, 0, 0.4)", 
               color: "#ffd700", 

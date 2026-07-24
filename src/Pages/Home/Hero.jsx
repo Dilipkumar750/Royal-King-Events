@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 // Import all images
 import weddingImg from "../../assets/hero1.png";
 import galaImg from "../../assets/hero2.png";
-import birthdayImg from "../../assets/hero3.png";
+import djparty from "../../assets/hero3.png";
 import decorImg from "../../assets/hero4.png";
 import entranceImg from "../../assets/hero5.png";
 import loungeImg from "../../assets/hero6.png";
@@ -12,12 +12,14 @@ import aboutImg from "../../assets/dj.png";
 import testimonialImg from "../../assets/dj.png";
 import statsBgImg from "../../assets/dj.png";
 import ctaBgImg from "../../assets/dj.png";
+import birthdayImg from "../../assets/birthdayparty.jpg";
+import CorporateEvent from "../../assets/corporateEvent.jpg"
 
 // ─── Data ─────────────────────────────────────────────
 const slides = [
   { image: weddingImg, tag: "Royal Weddings", title: "Where Love Meets", highlight: "Royal Grandeur", sub: "Crafting the most magical wedding experiences with elegance, beauty, and royal splendor that last a lifetime." },
   { image: galaImg, tag: "Corporate Events", title: "Elevate Your Brand", highlight: "With Class & Prestige", sub: "From product launches to gala dinners — we deliver corporate events that impress, inspire, and leave a lasting mark." },
-  { image: birthdayImg, tag: "Birthday Celebrations", title: "Celebrate Every", highlight: "Milestone Royally", sub: "Every birthday deserves to be legendary. Let us craft a celebration tailored entirely to your personality and dreams." },
+  { image: djparty, tag: "Birthday Celebrations", title: "Celebrate Every", highlight: "Milestone Royally", sub: "Every birthday deserves to be legendary. Let us craft a celebration tailored entirely to your personality and dreams." },
   { image: entranceImg, tag: "Grand Entrances", title: "A Majestic Welcome", highlight: "For Your Guests", sub: "Set the tone from the very first step. We design grand, immersive entrance walkways that make everyone feel like royalty." },
   { image: loungeImg, tag: "VIP Lounges", title: "Sleek & Sophisticated", highlight: "Afterparty Settings", sub: "Chill in style. Bespoke furniture, modern ambient lighting, and signature cocktail bar arrangements crafted to absolute perfection." },
 ];
@@ -25,7 +27,7 @@ const slides = [
 const serviceHighlights = [
   { icon: "💍", title: "Royal Weddings", desc: "Timeless ceremonies & grand receptions", image: weddingImg },
   { icon: "🎂", title: "Birthday Galas", desc: "Unforgettable milestone celebrations", image: birthdayImg },
-  { icon: "🏢", title: "Corporate Events", desc: "Professional & prestigious gatherings", image: galaImg },
+  { icon: "🏢", title: "Corporate Events", desc: "Professional & prestigious gatherings", image: CorporateEvent },
   { icon: "🎉", title: "Private Parties", desc: "Exclusive & bespoke social events", image: decorImg },
 ];
 
@@ -48,6 +50,7 @@ const steps = [
 const Hero = () => {
   const [current, setCurrent] = useState(0);
   const [animating, setAnimating] = useState(false);
+  const [confettiActive, setConfettiActive] = useState(true);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -55,6 +58,9 @@ const Hero = () => {
       setTimeout(() => {
         setCurrent((prev) => (prev + 1) % slides.length);
         setAnimating(false);
+        // Trigger confetti on slide change
+        setConfettiActive(true);
+        setTimeout(() => setConfettiActive(false), 3000);
       }, 600);
     }, 5000);
     return () => clearInterval(interval);
@@ -67,8 +73,8 @@ const Hero = () => {
 
       {/* ── HERO BANNER ── */}
       <section className="relative w-full h-screen max-h-[100vh] overflow-hidden">
-        {/* Image */}
-        <div className={`absolute inset-0 transition-opacity duration-700 ${animating ? 'opacity-0' : 'opacity-100'}`}>
+        {/* Image with zoom animation */}
+        <div className={`absolute inset-0 transition-all duration-1000 ${animating ? 'scale-110 opacity-0' : 'scale-100 opacity-100'}`}>
           <img 
             src={slide.image} 
             alt={slide.tag} 
@@ -78,13 +84,30 @@ const Hero = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent via-30% to-black/80" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-transparent via-50% to-transparent" />
           
-          {/* Animated gold confetti particles - hidden on mobile */}
-          <div className="hidden sm:block absolute inset-0 pointer-events-none overflow-hidden">
-            <div className="absolute top-10 left-1/4 w-2 h-2 bg-yellow-400/40 rounded-full animate-float" style={{ animationDelay: '0s' }} />
-            <div className="absolute top-20 right-1/3 w-1.5 h-1.5 bg-yellow-400/30 rounded-full animate-float" style={{ animationDelay: '1s' }} />
-            <div className="absolute top-40 left-1/2 w-2.5 h-2.5 bg-yellow-400/20 rounded-full animate-float" style={{ animationDelay: '2s' }} />
-            <div className="absolute top-60 right-1/4 w-1.5 h-1.5 bg-yellow-400/25 rounded-full animate-float" style={{ animationDelay: '0.5s' }} />
-            <div className="absolute top-80 left-1/3 w-2 h-2 bg-yellow-400/35 rounded-full animate-float" style={{ animationDelay: '1.5s' }} />
+          {/* Gold sparkle overlay */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            <div className="absolute top-1/4 left-1/4 w-1 h-1 bg-yellow-400/40 rounded-full animate-sparkle" />
+            <div className="absolute top-1/3 right-1/4 w-1.5 h-1.5 bg-yellow-400/30 rounded-full animate-sparkle" style={{ animationDelay: '0.5s' }} />
+            <div className="absolute bottom-1/3 left-1/3 w-1 h-1 bg-yellow-400/20 rounded-full animate-sparkle" style={{ animationDelay: '1s' }} />
+            <div className="absolute bottom-1/4 right-1/3 w-1.5 h-1.5 bg-yellow-400/25 rounded-full animate-sparkle" style={{ animationDelay: '1.5s' }} />
+          </div>
+          
+          {/* Animated gold confetti particles */}
+          <div className="absolute inset-0 pointer-events-none overflow-hidden">
+            {[...Array(20)].map((_, i) => (
+              <div
+                key={i}
+                className="absolute w-1 h-1 bg-yellow-400/30 rounded-full animate-confetti"
+                style={{
+                  left: `${Math.random() * 100}%`,
+                  top: `${Math.random() * 100}%`,
+                  animationDelay: `${Math.random() * 3}s`,
+                  animationDuration: `${3 + Math.random() * 4}s`,
+                  width: `${2 + Math.random() * 4}px`,
+                  height: `${2 + Math.random() * 4}px`,
+                }}
+              />
+            ))}
           </div>
         </div>
 
@@ -106,12 +129,12 @@ const Hero = () => {
 
       {/* ── SLIDE CAPTION ── */}
       <section className="relative bg-gradient-to-b from-black via-[#0a0a0a] to-black py-12 sm:py-16 md:py-20 overflow-hidden">
-        {/* Gold gradient orbs - hidden on mobile */}
-        <div className="hidden md:block absolute -top-16 -left-16 w-[500px] h-[500px] bg-yellow-400/5 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
-        <div className="hidden md:block absolute -bottom-16 -right-16 w-[500px] h-[500px] bg-yellow-400/5 rounded-full blur-3xl animate-pulse-slow-delay pointer-events-none" />
+        {/* Gold gradient orbs */}
+        <div className="absolute -top-16 -left-16 w-[500px] h-[500px] bg-yellow-400/5 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
+        <div className="absolute -bottom-16 -right-16 w-[500px] h-[500px] bg-yellow-400/5 rounded-full blur-3xl animate-pulse-slow-delay pointer-events-none" />
         
-        {/* Gold sparkles - hidden on mobile */}
-        <div className="hidden lg:block absolute inset-0 pointer-events-none">
+        {/* Gold sparkles */}
+        <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/4 left-1/4 w-1 h-1 bg-yellow-400/30 rounded-full animate-sparkle" />
           <div className="absolute top-1/3 right-1/4 w-1.5 h-1.5 bg-yellow-400/20 rounded-full animate-sparkle" style={{ animationDelay: '1s' }} />
           <div className="absolute bottom-1/3 left-1/3 w-1 h-1 bg-yellow-400/25 rounded-full animate-sparkle" style={{ animationDelay: '2s' }} />
@@ -158,12 +181,12 @@ const Hero = () => {
 
       {/* ── SERVICE HIGHLIGHTS ── */}
       <section className="relative bg-gradient-to-b from-black via-[#0a0a0a] to-black py-12 sm:py-16 md:py-24 overflow-hidden">
-        {/* Gold pattern - hidden on mobile */}
-        <div className="hidden sm:block absolute inset-0 bg-[repeating-linear-gradient(45deg,rgba(255,215,0,0.02)_0px,rgba(255,215,0,0.02)_1px,transparent_1px,transparent_60px)] pointer-events-none" />
+        {/* Gold pattern */}
+        <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,rgba(255,215,0,0.02)_0px,rgba(255,215,0,0.02)_1px,transparent_1px,transparent_60px)] pointer-events-none" />
         
-        {/* Gold floating orbs - hidden on mobile */}
-        <div className="hidden lg:block absolute top-20 left-10 w-32 h-32 bg-yellow-400/5 rounded-full blur-2xl animate-float-slow pointer-events-none" />
-        <div className="hidden lg:block absolute bottom-20 right-10 w-40 h-40 bg-yellow-400/5 rounded-full blur-2xl animate-float-slow-delay pointer-events-none" />
+        {/* Gold floating orbs */}
+        <div className="absolute top-20 left-10 w-32 h-32 bg-yellow-400/5 rounded-full blur-2xl animate-float-slow pointer-events-none" />
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-yellow-400/5 rounded-full blur-2xl animate-float-slow-delay pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
           <div className="text-center mb-8 sm:mb-12 md:mb-16">
@@ -172,10 +195,10 @@ const Hero = () => {
               <span className="font-['Montserrat',sans-serif] text-yellow-400 text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.3em] uppercase">What We Do</span>
               <div className="h-px w-5 sm:w-8 md:w-10 bg-gradient-to-l from-transparent to-yellow-400" />
             </div>
-            <h2 className="font-['Playfair_Display',serif] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold px-2">
+            <h2 className="font-['Playfair_Display',serif] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold px-2 animate-title">
               Events We <span className="text-yellow-400">Specialise In</span>
             </h2>
-            <p className="font-['Inter',sans-serif] text-gray-400 max-w-md mx-auto mt-3 sm:mt-4 leading-relaxed text-sm sm:text-base px-4">
+            <p className="font-['Inter',sans-serif] text-gray-400 max-w-md mx-auto mt-3 sm:mt-4 leading-relaxed text-sm sm:text-base px-4 animate-fade-in-up">
               From intimate gatherings to grand royal affairs — every event we plan is a masterpiece.
             </p>
           </div>
@@ -212,7 +235,7 @@ const Hero = () => {
           </div>
 
           <div className="text-center mt-8 sm:mt-10 md:mt-12">
-            <Link to="/services" className="group inline-flex items-center gap-2 text-yellow-400 font-['Montserrat',sans-serif] font-bold no-underline text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 border border-yellow-400/30 rounded-full hover:bg-yellow-400/5 hover:border-yellow-400 transition-all duration-300">
+            <Link to="/services" className="group inline-flex items-center gap-2 text-yellow-400 font-['Montserrat',sans-serif] font-bold no-underline text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 border border-yellow-400/30 rounded-full hover:bg-yellow-400/5 hover:border-yellow-400 transition-all duration-300 hover:scale-105">
               See All Services 
               <svg className="w-3.5 sm:w-4 h-3.5 sm:h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -234,13 +257,13 @@ const Hero = () => {
           <div className="absolute inset-0 bg-black/95" />
         </div>
 
-        {/* Gold glow elements - hidden on mobile */}
-        <div className="hidden lg:block absolute top-1/2 left-0 -translate-y-1/2 w-[600px] h-[600px] bg-yellow-400/5 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
-        <div className="hidden lg:block absolute top-0 right-0 w-[500px] h-[500px] bg-yellow-400/5 rounded-full blur-3xl animate-pulse-slow-delay pointer-events-none" />
+        {/* Gold glow elements */}
+        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[600px] h-[600px] bg-yellow-400/5 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-yellow-400/5 rounded-full blur-3xl animate-pulse-slow-delay pointer-events-none" />
         
-        {/* Gold rotating rings - hidden on mobile */}
-        <div className="hidden xl:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-yellow-400/5 rounded-full animate-spin-slow pointer-events-none" />
-        <div className="hidden xl:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-yellow-400/5 rounded-full animate-spin-slow-reverse pointer-events-none" />
+        {/* Gold rotating rings */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-yellow-400/5 rounded-full animate-spin-slow pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-yellow-400/5 rounded-full animate-spin-slow-reverse pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 xl:gap-20 items-center">
@@ -248,20 +271,20 @@ const Hero = () => {
             <div>
               <div className="inline-flex items-center gap-2 sm:gap-2.5 mb-3 sm:mb-4">
                 <div className="w-4 sm:w-6 h-0.5 bg-gradient-to-r from-yellow-400 to-yellow-600" />
-                <span className="font-['Montserrat',sans-serif] text-yellow-400 text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase">Why Royal King</span>
+                <span className="font-['Montserrat',sans-serif] text-yellow-400 text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.25em] uppercase animate-pulse">Why Royal King</span>
               </div>
-              <h2 className="font-['Playfair_Display',serif] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.15] mb-4 sm:mb-5">
+              <h2 className="font-['Playfair_Display',serif] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-[1.15] mb-4 sm:mb-5 animate-title">
                 We Don't Just Plan Events —{" "}
                 <span className="text-yellow-400">We Create Legends</span>
               </h2>
-              <p className="font-['Inter',sans-serif] text-gray-300 leading-relaxed mb-6 sm:mb-8 text-sm sm:text-base">
+              <p className="font-['Inter',sans-serif] text-gray-300 leading-relaxed mb-6 sm:mb-8 text-sm sm:text-base animate-fade-in-up">
                 With over 12 years of experience and 500+ successfully executed events, Royal King Events has established itself as India's premier event management company.
               </p>
               <div className="flex flex-col gap-2.5 sm:gap-3 md:gap-3.5 mb-6 sm:mb-8 md:mb-10">
                 {whyUs.map((item, index) => (
                   <div key={item} className="flex items-start sm:items-center gap-2.5 sm:gap-3 group animate-fade-in-up" style={{ animationDelay: `${index * 0.1}s` }}>
                     <div className="w-4 sm:w-5 h-4 sm:h-5 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center flex-shrink-0 mt-0.5 sm:mt-0 transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
-                      <svg width="8" height="8" sm:width="10" sm:height="10" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
@@ -309,18 +332,18 @@ const Hero = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/95 via-black/90 to-[#0a0a0a]/95" />
         </div>
 
-        {/* Gold decorative elements - hidden on mobile */}
-        <div className="hidden md:block absolute top-2 left-[4%] text-[100px] sm:text-[140px] md:text-[180px] leading-none text-yellow-400/5 font-serif pointer-events-none select-none animate-float-slow">"</div>
-        <div className="hidden md:block absolute bottom-2 right-[4%] text-[100px] sm:text-[140px] md:text-[180px] leading-none text-yellow-400/5 font-serif pointer-events-none select-none animate-float-slow-delay">"</div>
+        {/* Gold decorative elements */}
+        <div className="absolute top-2 left-[4%] text-[100px] sm:text-[140px] md:text-[180px] leading-none text-yellow-400/5 font-serif pointer-events-none select-none animate-float-slow">"</div>
+        <div className="absolute bottom-2 right-[4%] text-[100px] sm:text-[140px] md:text-[180px] leading-none text-yellow-400/5 font-serif pointer-events-none select-none animate-float-slow-delay">"</div>
         
-        {/* Gold gradient orb - hidden on mobile */}
-        <div className="hidden lg:block absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,215,0,0.05)_0%,transparent_70%)] animate-pulse-slow pointer-events-none" />
-        <div className="hidden xl:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-yellow-400/5 rounded-full animate-spin-slow pointer-events-none" />
+        {/* Gold gradient orb */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,215,0,0.05)_0%,transparent_70%)] animate-pulse-slow pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] border border-yellow-400/5 rounded-full animate-spin-slow pointer-events-none" />
 
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center z-10">
           <div className="inline-flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6 md:mb-8">
             <div className="h-px w-5 sm:w-8 md:w-10 bg-gradient-to-r from-transparent to-yellow-400" />
-            <span className="font-['Montserrat',sans-serif] text-yellow-400 text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.3em] uppercase">Client Love</span>
+            <span className="font-['Montserrat',sans-serif] text-yellow-400 text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.3em] uppercase animate-pulse">Client Love</span>
             <div className="h-px w-5 sm:w-8 md:w-10 bg-gradient-to-l from-transparent to-yellow-400" />
           </div>
           
@@ -339,7 +362,7 @@ const Hero = () => {
           </div>
           
           <div className="mt-6 sm:mt-8 md:mt-10">
-            <Link to="/testimonials" className="group inline-flex items-center gap-2 text-yellow-400 font-['Montserrat',sans-serif] font-bold no-underline text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 border border-yellow-400/30 rounded-full bg-black/30 hover:bg-yellow-400/10 hover:border-yellow-400 transition-all duration-300">
+            <Link to="/testimonials" className="group inline-flex items-center gap-2 text-yellow-400 font-['Montserrat',sans-serif] font-bold no-underline text-xs sm:text-sm px-4 sm:px-5 py-2 sm:py-2.5 border border-yellow-400/30 rounded-full bg-black/30 hover:bg-yellow-400/10 hover:border-yellow-400 transition-all duration-300 hover:scale-105">
               Read More Reviews 
               <svg className="w-3.5 sm:w-4 h-3.5 sm:h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -361,8 +384,8 @@ const Hero = () => {
           <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/70 to-black/95" />
         </div>
 
-        {/* Gold decorative elements - hidden on mobile */}
-        <div className="hidden lg:block absolute inset-0 pointer-events-none">
+        {/* Gold decorative elements */}
+        <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-10 left-10 w-64 h-64 bg-yellow-400/5 rounded-full blur-2xl animate-float-slow" />
           <div className="absolute bottom-10 right-10 w-80 h-80 bg-yellow-400/5 rounded-full blur-2xl animate-float-slow-delay" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-yellow-400/5 rounded-full animate-spin-slow" />
@@ -371,16 +394,16 @@ const Hero = () => {
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center z-10">
           <div className="inline-flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
             <div className="h-px w-5 sm:w-8 md:w-12 bg-gradient-to-r from-transparent to-yellow-400" />
-            <span className="font-['Montserrat',sans-serif] text-yellow-400 text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.3em] uppercase">Let's Create Magic</span>
+            <span className="font-['Montserrat',sans-serif] text-yellow-400 text-[9px] sm:text-[10px] md:text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.3em] uppercase animate-pulse">Let's Create Magic</span>
             <div className="h-px w-5 sm:w-8 md:w-12 bg-gradient-to-l from-transparent to-yellow-400" />
           </div>
           
-          <h2 className="font-['Playfair_Display',serif] text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 sm:mb-6 px-2">
+          <h2 className="font-['Playfair_Display',serif] text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 sm:mb-6 px-2 animate-title">
             Ready to Plan Your <br className="sm:hidden" />
             <span className="text-yellow-400">Dream Event?</span>
           </h2>
           
-          <p className="font-['Inter',sans-serif] text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10 px-4">
+          <p className="font-['Inter',sans-serif] text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed mb-6 sm:mb-8 md:mb-10 px-4 animate-fade-in-up">
             Let's turn your vision into reality. From intimate gatherings to grand celebrations, we're here to make every moment unforgettable.
           </p>
           
@@ -391,7 +414,7 @@ const Hero = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Link>
-            <Link to="/packages" className="w-full sm:w-auto px-6 sm:px-8 md:px-10 py-3.5 sm:py-4 border-2 border-yellow-400/40 text-yellow-400 font-['Montserrat',sans-serif] font-bold rounded-full no-underline text-sm sm:text-base bg-black/30 hover:bg-yellow-400/10 hover:border-yellow-400 transition-all duration-300 text-center">
+            <Link to="/packages" className="w-full sm:w-auto px-6 sm:px-8 md:px-10 py-3.5 sm:py-4 border-2 border-yellow-400/40 text-yellow-400 font-['Montserrat',sans-serif] font-bold rounded-full no-underline text-sm sm:text-base bg-black/30 hover:bg-yellow-400/10 hover:border-yellow-400 transition-all duration-300 text-center hover:scale-105">
               View Our Packages
             </Link>
           </div>
@@ -408,145 +431,6 @@ const Hero = () => {
           </div>
         </div>
       </section>
-
-      {/* ── Custom Animations ── */}
-      <style>{`
-        @keyframes shimmer {
-          0% { background-position: 0% center; }
-          100% { background-position: 200% center; }
-        }
-        
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(180deg); }
-        }
-        
-        @keyframes float-slow {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-15px); }
-        }
-        
-        @keyframes float-slow-delay {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(15px); }
-        }
-        
-        @keyframes pulse-glow {
-          0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
-          50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); }
-        }
-        
-        @keyframes pulse-slow {
-          0%, 100% { opacity: 0.5; }
-          50% { opacity: 1; }
-        }
-        
-        @keyframes pulse-slow-delay {
-          0%, 100% { opacity: 0.3; }
-          50% { opacity: 0.8; }
-        }
-        
-        @keyframes sparkle {
-          0%, 100% { opacity: 0; transform: scale(0); }
-          50% { opacity: 1; transform: scale(1); }
-        }
-        
-        @keyframes spin-slow {
-          from { transform: translate(-50%, -50%) rotate(0deg); }
-          to { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-        
-        @keyframes spin-slow-reverse {
-          from { transform: translate(-50%, -50%) rotate(360deg); }
-          to { transform: translate(-50%, -50%) rotate(0deg); }
-        }
-        
-        @keyframes fade-in-up {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        
-        @keyframes fade-in {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        
-        @keyframes bounce-slow {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-10px); }
-        }
-        
-        @keyframes ping-slow {
-          0% { transform: scale(1); opacity: 0.3; }
-          50% { transform: scale(1.3); opacity: 0; }
-          100% { transform: scale(1); opacity: 0; }
-        }
-        
-        .animate-shimmer {
-          animation: shimmer 3s linear infinite;
-          background-size: 200% auto;
-        }
-        
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-        
-        .animate-float-slow {
-          animation: float-slow 4s ease-in-out infinite;
-        }
-        
-        .animate-float-slow-delay {
-          animation: float-slow-delay 4s ease-in-out infinite;
-        }
-        
-        .animate-pulse-glow {
-          animation: pulse-glow 2s ease-in-out infinite;
-        }
-        
-        .animate-pulse-slow {
-          animation: pulse-slow 4s ease-in-out infinite;
-        }
-        
-        .animate-pulse-slow-delay {
-          animation: pulse-slow-delay 4s ease-in-out infinite 2s;
-        }
-        
-        .animate-sparkle {
-          animation: sparkle 3s ease-in-out infinite;
-        }
-        
-        .animate-spin-slow {
-          animation: spin-slow 20s linear infinite;
-        }
-        
-        .animate-spin-slow-reverse {
-          animation: spin-slow-reverse 25s linear infinite;
-        }
-        
-        .animate-fade-in-up {
-          animation: fade-in-up 0.6s ease-out forwards;
-          opacity: 0;
-        }
-        
-        .animate-fade-in {
-          animation: fade-in 1s ease-out forwards;
-        }
-        
-        .animate-bounce-slow {
-          animation: bounce-slow 2s ease-in-out infinite;
-        }
-        
-        .animate-ping-slow {
-          animation: ping-slow 2s ease-in-out infinite;
-        }
-
-        /* Extra small devices (portrait phones) */
-        @media (max-width: 360px) {
-          .xs\\:grid-cols-2 {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-        }
-      `}</style>
     </div>
   );
 };

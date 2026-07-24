@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
-import entranceImg from "../../assets/entrance.png";
+import entranceImg from "../../assets/birthdayImage.webp";
 import galaImg from "../../assets/gala.png";
 
 const contactInfo = [
-  { icon: "📍", title: "Our Office", lines: ["123 Royal Avenue, Andheri West", "Mumbai, Maharashtra 400053"], color: "#ffd700" },
-  { icon: "📞", title: "Phone", lines: ["+91 98765 43210", "+91 87654 32109"], color: "#ffd700" },
+  { icon: "📍", title: "Our Office", lines: ["No 4 8, 9, North St, near kari amman kovil", "Jayanagar, Neelikonampalayam, Tamil Nadu 641033"], color: "#ffd700" },
+  { icon: "📞", title: "Phone", lines: ["+91 88702 05621"], color: "#ffd700" },
   { icon: "✉️", title: "Email", lines: ["info@royalkingevents.com", "bookings@royalkingevents.com"], color: "#ffd700" },
   { icon: "🕐", title: "Working Hours", lines: ["Mon – Sat: 9:00 AM – 8:00 PM", "Sun: 10:00 AM – 5:00 PM"], color: "#ffd700" },
 ];
@@ -42,7 +42,13 @@ const Contact = () => {
       </section>
 
       {/* ── PAGE TITLE ── */}
-      <section style={{ background: "#000000", padding: "72px 0 64px", borderBottom: "1px solid #1f2937" }}>
+      <section style={{ background: "#000000", padding: "72px 0 64px", borderBottom: "1px solid #1f2937", position: "relative", overflow: "hidden" }}>
+        {/* Animated gold ring background */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-yellow-400/5 rounded-full animate-spin-slow pointer-events-none" />
+        
+        {/* Floating gold orbs */}
+        <div className="absolute -top-16 -left-16 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow pointer-events-none" />
+        <div className="absolute -bottom-16 -right-16 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow-delay pointer-events-none" />
         <div className="max-w-4xl mx-auto px-6 text-center">
           <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(255,215,0,0.05)", border: "1px solid rgba(255,215,0,0.3)", color: "#ffd700", fontSize: "11px", fontWeight: 700, letterSpacing: "0.25em", textTransform: "uppercase", padding: "6px 18px", borderRadius: "50px", marginBottom: "20px" }}>✦ Let's Talk ✦</div>
           <h1 style={{ fontSize: "clamp(2.5rem,7vw,5rem)", fontWeight: 900, marginBottom: "16px" }}>
@@ -51,7 +57,7 @@ const Contact = () => {
           <p style={{ color: "#a3a3a3", fontSize: "1.05rem", maxWidth: "520px", margin: "0 auto 24px", lineHeight: 1.7 }}>
             Ready to begin planning? Share your vision with us and our expert team will respond within 24 hours.
           </p>
-          <nav style={{ display: "flex", alignItems: "center", justifyjustifyContent: "center", gap: "8px", fontSize: "13px" }}>
+          <nav style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "13px" }}>
             <Link to="/" style={{ color: "#a3a3a3", textDecoration: "none" }} className="hover:text-yellow-400">Home</Link>
             <span style={{ color: "#374151" }}>/</span>
             <span style={{ color: "#ffd700" }}>Contact</span>
@@ -60,7 +66,9 @@ const Contact = () => {
       </section>
 
       {/* ── CONTACT INFO + FORM ── */}
-      <section style={{ background: "#000000", padding: "96px 0" }}>
+      <section style={{ background: "#000000", padding: "96px 0", position: "relative", overflow: "hidden" }}>
+        {/* Floating gold orb */}
+        <div className="absolute top-1/4 right-10 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
 
@@ -101,7 +109,7 @@ const Contact = () => {
                 <p style={{ color: "#4b5563", fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.15em", marginBottom: "12px", fontWeight: 700 }}>Follow Us</p>
                 <div style={{ display: "flex", gap: "10px" }}>
                   {[{ e: "📘", c: "#ffd700" }, { e: "📸", c: "#ffd700" }, { e: "📺", c: "#ffd700" }, { e: "💬", c: "#ffd700" }].map(({ e, c }, i) => (
-                    <a key={i} href="#" style={{ width: "40px", height: "40px", border: `1px solid ${c}40`, background: `${c}12`, borderRadius: "10px", display: "flex", alignItems: "center", justifyjustifyContent: "center", fontSize: "18px", textDecoration: "none", transition: "all 0.2s" }}
+                    <a key={i} href="#" style={{ width: "40px", height: "40px", border: `1px solid ${c}40`, background: `${c}12`, borderRadius: "10px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", textDecoration: "none", transition: "all 0.2s" }}
                       className="hover:scale-110"
                     >{e}</a>
                   ))}
@@ -129,9 +137,9 @@ const Contact = () => {
                   </div>
 
                   {/* Name + Phone */}
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }} className="grid-cols-1 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {[{ label: "Full Name *", name: "name", type: "text", placeholder: "Rajesh Kumar", required: true },
-                    { label: "Phone *", name: "phone", type: "tel", placeholder: "+91 98765 43210", required: true }].map(({ label, name, type, placeholder, required }) => (
+                    { label: "Phone *", name: "phone", type: "tel", placeholder: "+91 88702 05621", required: true }].map(({ label, name, type, placeholder, required }) => (
                       <div key={name}>
                         <label style={{ color: "#9ca3af", fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: "6px" }}>{label}</label>
                         <input type={type} name={name} required={required} value={form[name]} onChange={handleChange}
@@ -154,7 +162,7 @@ const Contact = () => {
                   </div>
 
                   {/* Event Type + Budget */}
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }} className="grid-cols-1 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {[{ label: "Event Type", name: "eventType", opts: eventTypes, def: "Select event type" },
                     { label: "Budget Range", name: "budget", opts: budgetRanges, def: "Select budget range" }].map(({ label, name, opts, def }) => (
                       <div key={name}>
@@ -171,7 +179,7 @@ const Contact = () => {
                   </div>
 
                   {/* Date + Guests */}
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }} className="grid-cols-1 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label style={{ color: "#9ca3af", fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", display: "block", marginBottom: "6px" }}>Event Date</label>
                       <input type="date" name="date" value={form.date} onChange={handleChange}
@@ -228,12 +236,9 @@ const Contact = () => {
                 <div style={{ width: "28px", height: "2px", background: "#ffd700" }} />
                 <span style={{ color: "#ffd700", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase" }}>Our Headquarters</span>
               </div>
-              <h3 style={{ color: "#fff", fontSize: "clamp(1.3rem,3vw,2rem)", fontWeight: 900, marginBottom: "8px" }}>Royal King Events — Mumbai</h3>
-              <p style={{ color: "#a3a3a3", fontSize: "14px", marginBottom: "20px" }}>123 Royal Avenue, Andheri West, Mumbai 400053</p>
-              <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer"
-                style={{ display: "inline-block", padding: "10px 24px", background: "linear-gradient(135deg,#ffd700,#b8860b)", color: "#000", fontWeight: 700, borderRadius: "50px", textDecoration: "none", fontSize: "13px", boxShadow: "0 4px 16px rgba(255,215,0,0.3)" }}>
-                Open in Google Maps →
-              </a>
+              <h3 style={{ color: "#fff", fontSize: "clamp(1.3rem,3vw,2rem)", fontWeight: 900, marginBottom: "8px" }}>Royal King Events</h3>
+              <p style={{ color: "#a3a3a3", fontSize: "14px", marginBottom: "20px" }}>No 4 8, 9, North St, near kari amman kovil, Jayanagar, Neelikonampalayam, Tamil Nadu 641033</p>
+
             </div>
           </div>
         </div>

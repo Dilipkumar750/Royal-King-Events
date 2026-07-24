@@ -5,7 +5,7 @@ import weddingImg from "../../assets/wedding.png";
 import galaImg from "../../assets/gala.png";
 import birthdayImg from "../../assets/birthday.png";
 import decorImg from "../../assets/decor.png";
-import entranceImg from "../../assets/entrance.png";
+import entranceImg from "../../assets/birthdayImage.webp";
 import loungeImg from "../../assets/lounge.png";
 
 const galleryItems = [
@@ -55,7 +55,7 @@ const Gallery = () => {
           <p style={{ color: "#a3a3a3", fontSize: "1.05rem", maxWidth: "520px", margin: "0 auto 24px", lineHeight: 1.7 }}>
             A glimpse into the magical worlds we've crafted. Every event tells a unique story of elegance and perfection.
           </p>
-          <nav style={{ display: "flex", alignItems: "center", justifyjustifyContent: "center", gap: "8px", fontSize: "13px" }}>
+          <nav style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "13px" }}>
             <Link to="/" style={{ color: "#a3a3a3", textDecoration: "none" }} className="hover:text-yellow-400">Home</Link>
             <span style={{ color: "#374151" }}>/</span>
             <span style={{ color: "#ffd700" }}>Gallery</span>
@@ -138,12 +138,12 @@ const Gallery = () => {
             style={{ position: "relative", maxWidth: "800px", width: "100%", background: "#111111", borderRadius: "20px", overflow: "hidden", border: "1px solid rgba(255,215,0,0.3)", boxShadow: "0 0 60px rgba(255,215,0,0.15)" }}
           >
             <img src={lightbox.image} alt={lightbox.label} style={{ width: "100%", maxHeight: "70vh", objectFit: "contain", display: "block" }} />
-            <div style={{ padding: "20px 24px", display: "flex", alignItems: "center", justifyjustifyContent: "space-between", borderTop: "1px solid #1f2937" }}>
+            <div style={{ padding: "20px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", borderTop: "1px solid #1f2937" }}>
               <div>
                 <p style={{ color: "#ffd700", fontSize: "11px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.15em" }}>{lightbox.cat}</p>
                 <h3 style={{ color: "#fff", fontWeight: 700, fontSize: "18px", marginTop: "4px" }}>{lightbox.label}</h3>
               </div>
-              <button onClick={() => setLightbox(null)} style={{ width: "36px", height: "36px", background: "#1f2937", border: "1px solid #374151", borderRadius: "50%", color: "#fff", fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyjustifyContent: "center", flexShrink: 0 }}>×</button>
+              <button onClick={() => setLightbox(null)} style={{ width: "36px", height: "36px", background: "#1f2937", border: "1px solid #374151", borderRadius: "50%", color: "#fff", fontSize: "18px", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>×</button>
             </div>
           </div>
         </div>

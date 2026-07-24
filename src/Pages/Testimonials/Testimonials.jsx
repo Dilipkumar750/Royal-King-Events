@@ -13,7 +13,7 @@ const testimonials = [
     event: "Royal Wedding — December 2024",
     rating: 5,
     text: "Royal King Events transformed our wedding into a fairy tale. Every detail was beyond perfect — from the floral arrangements to the lighting. We are still getting compliments from our guests!",
-    city: "Mumbai",
+    city: "Coimbatore",
     initial: "P",
     color: "from-yellow-400 to-yellow-600",
   },
@@ -22,7 +22,7 @@ const testimonials = [
     event: "Corporate Gala — November 2024",
     rating: 5,
     text: "We hired Royal King Events for our company's annual gala and the results were outstanding. Professional, punctual, and extraordinarily creative. Our employees were thoroughly impressed.",
-    city: "Delhi",
+    city: "Madurai",
     initial: "R",
     color: "from-yellow-400 to-yellow-600",
   },
@@ -31,7 +31,7 @@ const testimonials = [
     event: "25th Anniversary — October 2024",
     rating: 5,
     text: "Our 25th anniversary was everything we ever dreamed of and more. The team's attention to detail was phenomenal. They created an atmosphere of pure magic and romance.",
-    city: "Bangalore",
+    city: "Trichy",
     initial: "M",
     color: "from-yellow-400 to-yellow-600",
   },
@@ -40,7 +40,7 @@ const testimonials = [
     event: "50th Birthday Gala — September 2024",
     rating: 5,
     text: "I wanted my mother's 50th birthday to be unforgettable and Royal King Events exceeded every expectation. The décor was regal, the food was exceptional, and the experience was priceless.",
-    city: "Hyderabad",
+    city: "Salem",
     initial: "S",
     color: "from-yellow-400 to-yellow-600",
   },
@@ -58,7 +58,7 @@ const testimonials = [
     event: "Destination Wedding — July 2024",
     rating: 5,
     text: "We had a destination wedding in Goa, and these guys made it absolutely stress-free. From coordinating with vendors across two cities to managing 400+ guests — they handled everything perfectly.",
-    city: "Pune",
+    city: "Tirupur",
     initial: "D",
     color: "from-yellow-400 to-yellow-600",
   },
@@ -88,7 +88,13 @@ const Testimonials = () => {
       </section>
 
       {/* ── Page Title (below banner) ── */}
-      <section style={{ background: "#000000", padding: "72px 0 64px", borderBottom: "1px solid #ffd700/20" }}>
+      <section style={{ background: "#000000", padding: "72px 0 64px", borderBottom: "1px solid rgba(255,215,0,0.15)", position: "relative", overflow: "hidden" }}>
+        {/* Animated gold ring background */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-yellow-400/5 rounded-full animate-spin-slow pointer-events-none" />
+        
+        {/* Floating gold orbs */}
+        <div className="absolute -top-16 -left-16 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow pointer-events-none" />
+        <div className="absolute -bottom-16 -right-16 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow-delay pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-[#ffd700] text-sm font-semibold tracking-[0.3em] uppercase mb-3">✦ Client Stories ✦</p>
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black mb-6">
@@ -106,7 +112,7 @@ const Testimonials = () => {
       </section>
 
       {/* ── Stats ── */}
-      <section style={{ background: "#000000", padding: "64px 0", borderBottom: "1px solid #ffd700/20" }}>
+      <section style={{ background: "#000000", padding: "64px 0", borderBottom: "1px solid rgba(255,215,0,0.15)" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
             {stats.map(({ value, label }) => (
@@ -144,7 +150,9 @@ const Testimonials = () => {
       </section>
 
       {/* ── Featured Testimonial Carousel ── */}
-      <section style={{ background: "#000000", padding: "64px 0" }}>
+      <section style={{ background: "#000000", padding: "64px 0", position: "relative", overflow: "hidden" }}>
+        {/* Floating gold orb */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl animate-float-slow pointer-events-none" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <p className="text-[#ffd700] text-sm font-semibold tracking-[0.3em] uppercase mb-3">✦ Featured Reviews ✦</p>
@@ -208,7 +216,7 @@ const Testimonials = () => {
       </section>
 
       {/* ── All Reviews Grid ── */}
-      <section style={{ background: "#000000", padding: "64px 0", borderTop: "1px solid #ffd700/20" }}>
+      <section style={{ background: "#000000", padding: "64px 0", borderTop: "1px solid rgba(255,215,0,0.15)" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-black">
