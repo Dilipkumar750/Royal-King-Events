@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 
 // Import real event assets
 import birthdayImg from "../../assets/event2.jpg";
-import galaImg from "../../assets/gala.png";
-import weddingImg from "../../assets/wedding.png";
+import galaImg from "../../assets/corporate-event.jpg";
+import weddingImg from "../../assets/hero2.png";
 
 
 const testimonials = [

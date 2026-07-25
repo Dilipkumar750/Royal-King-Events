@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
-import entranceImg from "../../assets/birthdayImage.webp";
-import galaImg from "../../assets/gala.png";
+import entranceImg from "../../assets/dj2.jpg";
+import galaImg from "../../assets/dj.png";
 
 const contactInfo = [
   { icon: "📍", title: "Our Office", lines: ["No 4 8, 9, North St, near kari amman kovil", "Jayanagar, Neelikonampalayam, Tamil Nadu 641033"], color: "#ffd700" },
@@ -230,16 +230,7 @@ const Contact = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div style={{ borderRadius: "20px", overflow: "hidden", position: "relative", border: "1px solid #1f2937" }}>
             <img src={entranceImg} alt="Our Office Entrance" className="w-full object-cover" style={{ height: "400px", objectFit: "cover", objectPosition: "center" }} />
-            <div style={{ position: "absolute", inset: 0, background: "gradient(90deg,rgba(0,0,0,0.8) 0%,rgba(0,0,0,0.2) 60%,transparent 100%)" }} />
-            <div style={{ position: "absolute", top: "50%", left: "48px", transform: "translateY(-50%)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-                <div style={{ width: "28px", height: "2px", background: "#ffd700" }} />
-                <span style={{ color: "#ffd700", fontSize: "11px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase" }}>Our Headquarters</span>
-              </div>
-              <h3 style={{ color: "#fff", fontSize: "clamp(1.3rem,3vw,2rem)", fontWeight: 900, marginBottom: "8px" }}>Royal King Events</h3>
-              <p style={{ color: "#a3a3a3", fontSize: "14px", marginBottom: "20px" }}>No 4 8, 9, North St, near kari amman kovil, Jayanagar, Neelikonampalayam, Tamil Nadu 641033</p>
 
-            </div>
           </div>
         </div>
       </section>

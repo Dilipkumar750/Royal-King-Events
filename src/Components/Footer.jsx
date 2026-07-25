@@ -221,22 +221,6 @@ const Footer = () => {
             <span className="text-gray-600 text-[10px] hidden sm:inline">All rights reserved. ❤️ Developed by <a href="https://www.linkedin.com/in/dilip-kumar750" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:text-yellow-600 transition-colors duration-200">Dilipkumar</a></span>
           </p>
 
-          <div className="flex items-center gap-4 text-xs text-gray-500 flex-wrap justify-center">
-            <a href="#" className="hover:text-yellow-400 transition-all duration-200 hover:scale-105 transform relative group">
-              Privacy Policy
-              <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-yellow-400 group-hover:w-full transition-all duration-300" />
-            </a>
-            <span className="text-yellow-400/20">•</span>
-            <a href="#" className="hover:text-yellow-400 transition-all duration-200 hover:scale-105 transform relative group">
-              Terms of Service
-              <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-yellow-400 group-hover:w-full transition-all duration-300" />
-            </a>
-            <span className="text-yellow-400/20 hidden sm:inline">•</span>
-            <a href="#" className="hover:text-yellow-400 transition-all duration-200 hover:scale-105 transform relative group hidden sm:inline">
-              Cookie Policy
-              <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-yellow-400 group-hover:w-full transition-all duration-300" />
-            </a>
-          </div>
         </div>
       </div>
     </footer>
